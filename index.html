@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="RutaPro: organiza tus entregas en Puno, ahorra gasolina y tiempo con la mejor ruta calculada automáticamente." />
+  <meta name="theme-color" content="#4f46e5" />
   <title>RutaPro — Planificador de Entregas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -12,27 +17,30 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#tab-best" class="skip-link">Saltar al contenido</a>
+
   <div class="workspace">
-    <!-- PANEL LATERAL PARA EL REPARTIDOR -->
+    <!-- ===================== PANEL LATERAL ===================== -->
     <aside class="sidebar" aria-label="Planificador de entregas">
       <header class="sidebar-header">
         <div class="brand-row">
           <div class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="5.5" cy="17.5" r="2.5"></circle>
-              <circle cx="18.5" cy="17.5" r="2.5"></circle>
-              <path d="M15 6h3l3 5v6.5h-2"></path>
-              <path d="M8 17.5h8"></path>
-              <path d="M3 17.5V9a2 2 0 0 1 2-2h10v10.5"></path>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"></path>
+              <circle cx="12" cy="10" r="2.6"></circle>
             </svg>
           </div>
-          <div>
+          <div class="brand-text">
             <h1>RutaPro</h1>
-            <p class="brand-sub">Organiza tus entregas y ahorra gasolina</p>
+            <p class="brand-sub">Entregas más cortas, menos gasolina</p>
           </div>
+          <button type="button" id="btnTheme" class="icon-btn theme-btn" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+            <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+            <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </button>
         </div>
 
-        <!-- Selección rápida de vehículo -->
+        <!-- Vehículo -->
         <div class="vehicle-presets" role="group" aria-label="Tipo de vehículo">
           <button type="button" class="veh-btn active" data-vehicle="moto">🏍️ Moto</button>
           <button type="button" class="veh-btn" data-vehicle="auto">🚗 Auto</button>
@@ -40,22 +48,31 @@
         </div>
       </header>
 
-      <!-- Navegación simple en 3 pestañas -->
-      <nav class="nav-tabs" role="tablist">
-        <button type="button" class="nav-tab active" data-tab="best" role="tab">✨ Mejor Ruta</button>
-        <button type="button" class="nav-tab" data-tab="orders" role="tab">📦 Pedidos (8)</button>
-        <button type="button" class="nav-tab" data-tab="dispatch" role="tab">🧭 Entregas</button>
+      <!-- Pestañas -->
+      <nav class="nav-tabs" role="tablist" aria-label="Secciones">
+        <button type="button" class="nav-tab active" data-tab="best" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>
+          <span>Mejor Ruta</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="orders" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"></path><path d="M3.3 7.5L12 12.5l8.7-5M12 12.5V22"></path></svg>
+          <span>Pedidos</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="dispatch" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"></path></svg>
+          <span>Entregas</span>
+        </button>
       </nav>
 
       <div class="sidebar-body">
-        <!-- =============================================================== -->
-        <!-- PESTAÑA 1: RESUMEN Y SELECCIÓN DE MEJOR RUTA                    -->
-        <!-- =============================================================== -->
+        <!-- ============ PESTAÑA 1: MEJOR RUTA ============ -->
         <section id="tab-best" class="tab-panel">
-          <!-- Tarjeta principal de ahorro y ganancia -->
           <div class="rec-card">
             <div class="rec-badge-row">
-              <span class="rec-pill">★ Ruta recomendada para hoy</span>
+              <span class="rec-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"></path></svg>
+                Recomendada para hoy
+              </span>
               <span id="recBadgeShort" class="rec-exact">Ahorro máximo</span>
             </div>
             <h2 id="recTitle">Tu mejor ruta está lista</h2>
@@ -73,14 +90,13 @@
                 <span id="recSaveKm" class="sub">-- km menos</span>
               </div>
               <div class="profit-box profit-accent">
-                <span class="lbl">Ganancia neta</span>
-                <strong id="recNetProfit">--</strong>
-                <span id="recHourlyRate" class="sub">-- / hora</span>
+                <span class="lbl">Recorrido total</span>
+                <strong id="recTotalDist">-- km</strong>
+                <span id="recTotalTime" class="sub">-- min · -- cd</span>
               </div>
             </div>
           </div>
 
-          <!-- Estado rápido del viaje (carga, combustible y tiempo) -->
           <div class="trip-check-card">
             <div class="check-head">
               <span class="check-title">Estado de tu viaje</span>
@@ -89,36 +105,31 @@
             <div id="tripChecksGrid" class="checks-grid"></div>
           </div>
 
-          <!-- Opciones rápidas de recorrido -->
           <div class="quick-toggles">
             <label class="switch-row">
               <input type="checkbox" id="chkReturnStart" checked />
+              <span class="switch-ui" aria-hidden="true"></span>
               <span>Regresar al punto de partida al terminar</span>
             </label>
             <label class="switch-row">
               <input type="checkbox" id="chkCompareFast" />
+              <span class="switch-ui" aria-hidden="true"></span>
               <span>Comparar con Ruta Rápida en el mapa</span>
             </label>
           </div>
 
-          <!-- 3 opciones de ruta en lenguaje claro -->
           <div class="section-title-row">
             <h3>Opciones de recorrido</h3>
             <button type="button" id="btnRecalc" class="link-btn">↻ Recalcular</button>
           </div>
           <div id="routeOptions" class="route-cards"></div>
 
-          <!-- Ajustes de costos y vehículo -->
           <details class="accordion-card">
-            <summary>Ajustar tus costos y límites del viaje</summary>
+            <summary>Ajustar gasolina, velocidad y tiempo</summary>
             <div class="params-grid">
               <label class="field">
                 <span>Moneda</span>
                 <input id="inpCurrency" type="text" maxlength="4" value="S/" />
-              </label>
-              <label class="field">
-                <span>Cobro / pedido</span>
-                <input id="inpPayPerOrder" type="number" step="0.50" min="0" value="6.50" />
               </label>
               <label class="field">
                 <span>Gasolina / L</span>
@@ -137,14 +148,6 @@
                 <input id="inpServiceMin" type="number" step="1" min="0" max="20" value="3" />
               </label>
               <label class="field">
-                <span>Carga máx (kg)</span>
-                <input id="inpMaxKg" type="number" step="5" min="5" max="500" value="25" />
-              </label>
-              <label class="field">
-                <span>Tanque máx (L)</span>
-                <input id="inpMaxFuel" type="number" step="0.5" min="0.5" max="60" value="4.0" />
-              </label>
-              <label class="field">
                 <span>Jornada (min)</span>
                 <input id="inpMaxMin" type="number" step="10" min="20" max="480" value="90" />
               </label>
@@ -152,31 +155,31 @@
           </details>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- PESTAÑA 2: MIS 8 PEDIDOS Y PUNTO DE PARTIDA                     -->
-        <!-- =============================================================== -->
+        <!-- ============ PESTAÑA 2: PEDIDOS ============ -->
         <section id="tab-orders" class="tab-panel hidden">
-          <!-- Punto de partida -->
           <div class="base-card">
             <div class="base-top">
               <span class="badge-start">IN</span>
               <div class="base-info">
-                <strong>Punto de partida (Tienda / Base)</strong>
+                <strong>Punto de partida</strong>
                 <span id="startAddressText" class="addr-muted">--</span>
               </div>
-              <button type="button" id="btnMyLocation" class="icon-mini" title="Usar mi ubicación actual">⌖</button>
-              <button type="button" id="btnPickStart" class="icon-mini" title="Elegir punto de partida en el mapa">📍</button>
+              <button type="button" id="btnMyLocation" class="icon-mini" title="Usar mi ubicación actual" aria-label="Usar mi ubicación actual">⌖</button>
+              <button type="button" id="btnPickStart" class="icon-mini" title="Elegir en el mapa" aria-label="Elegir punto de partida en el mapa">📍</button>
             </div>
 
-            <!-- Buscador de direcciones -->
             <div class="search-box">
-              <input
-                id="inpAddressSearch"
-                type="text"
-                placeholder="Buscar calle, jirón o lugar en Puno…"
-                autocomplete="off"
-              />
-              <select id="selSearchTarget" title="¿A qué parada asignar esta dirección?">
+              <div class="search-input-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+                <input
+                  id="inpAddressSearch"
+                  type="text"
+                  placeholder="Buscar calle, jirón o lugar en Puno…"
+                  autocomplete="off"
+                  aria-label="Buscar dirección"
+                />
+              </div>
+              <select id="selSearchTarget" title="¿A qué parada asignar esta dirección?" aria-label="Asignar dirección a">
                 <option value="start">Punto de partida</option>
                 <option value="0">Pedido 1</option>
                 <option value="1">Pedido 2</option>
@@ -192,21 +195,19 @@
           </div>
 
           <div class="section-title-row">
-            <h3>Tus 8 pedidos · Distancia desde el inicio</h3>
-            <button type="button" id="btnNewOrders" class="link-btn">🎲 Otros 8 de ejemplo</button>
+            <h3>Tus 8 pedidos</h3>
+            <button type="button" id="btnNewOrders" class="link-btn">🎲 Otros de ejemplo</button>
           </div>
 
           <p class="micro-note">
-            Toca un pedido para ver las <strong>rutas posibles</strong> desde tu punto de partida, o usa 📍 para cambiarlo en el mapa.
+            Toca un pedido para ver las <strong>rutas posibles</strong> desde tu punto de partida, o usa 📍 para moverlo en el mapa.
           </p>
 
           <div id="ordersList" class="orders-list"></div>
           <div id="ordersSumBar" class="sum-banner"></div>
         </section>
 
-        <!-- =============================================================== -->
-        <!-- PESTAÑA 3: LISTA DE ENTREGAS EN CALLE                           -->
-        <!-- =============================================================== -->
+        <!-- ============ PESTAÑA 3: ENTREGAS ============ -->
         <section id="tab-dispatch" class="tab-panel hidden">
           <div class="dispatch-header-card">
             <div class="dispatch-top">
@@ -216,8 +217,15 @@
               </div>
               <button type="button" id="btnResetChecks" class="link-btn">Limpiar checks</button>
             </div>
-            <div class="progress-bar">
+            <div class="progress-bar" role="progressbar" aria-label="Avance de entregas">
               <div id="dispatchProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="dispatch-remaining-row">
+              <div class="rem-pill">
+                <span class="rem-label">⏱ Tiempo restante</span>
+                <strong id="dispatchRemainingTime">-- min</strong>
+              </div>
+              <span id="dispatchRemainingMeta" class="rem-meta">-- km · 8 pendientes</span>
             </div>
             <div class="dispatch-cta-row">
               <a id="btnOpenGMaps" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
@@ -238,7 +246,6 @@
         </section>
       </div>
 
-      <!-- Barra fija inferior -->
       <footer class="sidebar-footer">
         <button type="button" id="btnSimToggle" class="btn btn-primary btn-grow">
           ▶ Simular viaje
@@ -249,12 +256,11 @@
       </footer>
     </aside>
 
-    <!-- MAPA INTERACTIVO -->
+    <!-- ===================== MAPA ===================== -->
     <main class="map-area">
       <div id="map" class="map-canvas" aria-label="Mapa de entregas"></div>
 
-      <!-- Resumen flotante en mapa -->
-      <div class="map-hud">
+      <div class="map-hud" role="status">
         <div class="hud-title-row">
           <span id="hudDot" class="dot dot-best"></span>
           <strong id="hudRouteName">Mejor Ruta (Recomendada)</strong>
@@ -262,30 +268,27 @@
         </div>
         <div class="hud-metrics">
           <span id="hudDist">-- km (-- cdras)</span>
-          <span>·</span>
+          <span class="sep">·</span>
           <span id="hudFuel">-- L (--)</span>
-          <span>·</span>
+          <span class="sep">·</span>
           <span id="hudTime">-- min</span>
         </div>
       </div>
 
-      <!-- Selector de estilo visual del mapa -->
       <div class="style-switcher" role="group" aria-label="Apariencia del mapa">
         <button type="button" class="style-btn active" data-style="liberty">Día</button>
         <button type="button" class="style-btn" data-style="positron">Claro</button>
         <button type="button" class="style-btn" data-style="dark">Noche</button>
       </div>
 
-      <!-- Banner al reubicar un punto en el mapa -->
       <div id="pickBanner" class="pick-banner hidden" role="status">
         <span id="pickBannerText">Toca cualquier calle del mapa para ubicar este punto</span>
         <button type="button" id="btnCancelPick" class="pick-cancel">Cancelar</button>
       </div>
 
-      <!-- Tarjeta flotante de rutas posibles hacia un pedido -->
       <div id="orderRoutesOverlay" class="order-routes-overlay hidden">
         <div class="oro-header">
-          <div>
+          <div class="oro-head-text">
             <strong id="oroTitle">Rutas posibles hacia el Pedido 1</strong>
             <span id="oroSubtitle" class="addr-muted">Desde tu punto de partida</span>
           </div>
@@ -297,7 +300,6 @@
         <div id="oroList" class="oro-list"></div>
       </div>
 
-      <!-- Barra flotante durante la simulación -->
       <div id="simHud" class="sim-hud hidden">
         <div class="sim-hud-info">
           <strong id="simHudStatus">En camino…</strong>
@@ -313,11 +315,10 @@
             <option value="10">10×</option>
           </select>
           <button type="button" id="btnSimPause" class="btn btn-sm btn-primary">⏸ Pausar</button>
-          <button type="button" id="btnSimStop" class="btn btn-sm btn-secondary">⏹</button>
+          <button type="button" id="btnSimStop" class="btn btn-sm btn-secondary" aria-label="Detener simulación">⏹</button>
         </div>
       </div>
 
-      <!-- Avisos -->
       <div id="toastContainer" class="toast-container" aria-live="polite"></div>
     </main>
   </div>

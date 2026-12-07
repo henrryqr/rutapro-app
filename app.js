@@ -13,28 +13,28 @@
   };
 
   const PUNO_PLACES = [
-    { name: 'Cafetería Pino',       address: 'Parque Pino (Jr. Lima Cdra. 6)',        lat: -15.83777, lng: -70.02802, pesoKg: 1.5 },
-    { name: 'Encomiendas Sur',      address: 'Terminal Terrestre Puno (Av. Bolívar)', lat: -15.84363, lng: -70.01699, pesoKg: 3.2 },
-    { name: 'Librería Altiplano',   address: 'UNA Puno (Av. Floral - Puerta Ppal.)',  lat: -15.82560, lng: -70.01680, pesoKg: 2.0 },
-    { name: 'Ferretería Laykakota', address: 'Mercado Laykakota (Av. El Ejército)',   lat: -15.84638, lng: -70.02071, pesoKg: 3.8 },
-    { name: 'Panadería Deustua',    address: 'Arco Deustua (Jr. Independencia)',      lat: -15.83459, lng: -70.02897, pesoKg: 1.2 },
-    { name: 'Farmacia Regional',    address: 'Hospital Núñez Butrón (Av. El Sol)',    lat: -15.84261, lng: -70.02191, pesoKg: 0.9 },
-    { name: 'Bodega Bellavista',    address: 'Mercado Bellavista (Jr. Lampa)',        lat: -15.83353, lng: -70.02334, pesoKg: 2.6 },
-    { name: 'Minimarket Incas',     address: 'Plaza Vea Puno (Av. Los Incas)',        lat: -15.83667, lng: -70.02547, pesoKg: 2.1 },
-    { name: 'Botica Central',       address: 'Mercado Central (Jr. Moquegua)',        lat: -15.83752, lng: -70.02661, pesoKg: 0.9 },
-    { name: 'Pollería El Estadio',  address: 'Estadio Torres Belón (Av. Bolívar)',    lat: -15.83691, lng: -70.02203, pesoKg: 1.8 },
-    { name: 'Restaurante Centro',   address: 'Jr. Deustua Cdra. 4 (Centro)',          lat: -15.83960, lng: -70.02940, pesoKg: 1.6 },
-    { name: 'Tienda La Torre',      address: 'Av. La Torre Cdra. 5 (Estación)',       lat: -15.83580, lng: -70.02680, pesoKg: 2.1 },
-    { name: 'Oficina El Sol',       address: 'Av. El Sol Cdra. 8 (Barrio Victoria)',  lat: -15.84140, lng: -70.02450, pesoKg: 1.4 },
-    { name: 'Bazar San Antonio',    address: 'Jr. Arequipa Cdra. 7 (San Antonio)',    lat: -15.84320, lng: -70.02620, pesoKg: 2.3 },
-    { name: 'Distribuidora Floral', address: 'Av. Floral Cdra. 4 (Bellavista)',       lat: -15.83050, lng: -70.02040, pesoKg: 2.9 },
-    { name: 'Veterinaria Porteño',  address: 'Jr. Tacna Cdra. 4 (Barrio Porteño)',    lat: -15.84420, lng: -70.02410, pesoKg: 1.7 },
+    { name: 'Cafetería Pino',       address: 'Parque Pino (Jr. Lima Cdra. 6)',        lat: -15.83777, lng: -70.02802 },
+    { name: 'Encomiendas Sur',      address: 'Terminal Terrestre Puno (Av. Bolívar)', lat: -15.84363, lng: -70.01699 },
+    { name: 'Librería Altiplano',   address: 'UNA Puno (Av. Floral - Puerta Ppal.)',  lat: -15.82560, lng: -70.01680 },
+    { name: 'Ferretería Laykakota', address: 'Mercado Laykakota (Av. El Ejército)',   lat: -15.84638, lng: -70.02071 },
+    { name: 'Panadería Deustua',    address: 'Arco Deustua (Jr. Independencia)',      lat: -15.83459, lng: -70.02897 },
+    { name: 'Farmacia Regional',    address: 'Hospital Núñez Butrón (Av. El Sol)',    lat: -15.84261, lng: -70.02191 },
+    { name: 'Bodega Bellavista',    address: 'Mercado Bellavista (Jr. Lampa)',        lat: -15.83353, lng: -70.02334 },
+    { name: 'Minimarket Incas',     address: 'Plaza Vea Puno (Av. Los Incas)',        lat: -15.83667, lng: -70.02547 },
+    { name: 'Botica Central',       address: 'Mercado Central (Jr. Moquegua)',        lat: -15.83752, lng: -70.02661 },
+    { name: 'Pollería El Estadio',  address: 'Estadio Torres Belón (Av. Bolívar)',    lat: -15.83691, lng: -70.02203 },
+    { name: 'Restaurante Centro',   address: 'Jr. Deustua Cdra. 4 (Centro)',          lat: -15.83960, lng: -70.02940 },
+    { name: 'Tienda La Torre',      address: 'Av. La Torre Cdra. 5 (Estación)',       lat: -15.83580, lng: -70.02680 },
+    { name: 'Oficina El Sol',       address: 'Av. El Sol Cdra. 8 (Barrio Victoria)',  lat: -15.84140, lng: -70.02450 },
+    { name: 'Bazar San Antonio',    address: 'Jr. Arequipa Cdra. 7 (San Antonio)',    lat: -15.84320, lng: -70.02620 },
+    { name: 'Distribuidora Floral', address: 'Av. Floral Cdra. 4 (Bellavista)',       lat: -15.83050, lng: -70.02040 },
+    { name: 'Veterinaria Porteño',  address: 'Jr. Tacna Cdra. 4 (Barrio Porteño)',    lat: -15.84420, lng: -70.02410 },
   ];
 
   const VEHICLE_PRESETS = {
-    moto: { fuelRate: 0.035, speedKmh: 30, maxKg: 25,  maxFuel: 4.0 },
-    auto: { fuelRate: 0.10,  speedKmh: 26, maxKg: 120, maxFuel: 12.0 },
-    van:  { fuelRate: 0.14,  speedKmh: 24, maxKg: 350, maxFuel: 20.0 },
+    moto: { fuelRate: 0.035, speedKmh: 30 },
+    auto: { fuelRate: 0.10,  speedKmh: 26 },
+    van:  { fuelRate: 0.14,  speedKmh: 24 },
   };
 
   const MAP_STYLES = {
@@ -64,14 +64,11 @@
     vehicle: 'moto',
     params: {
       currency: 'S/',
-      payPerOrder: 6.50,
       fuelPrice: 4.80,
       fuelRate: 0.035,
       speedKmh: 30,
       serviceMin: 3,
       blockMeters: 120,
-      maxKg: 25,
-      maxFuelL: 4.0,
       maxShiftMin: 90,
     },
     distMatrixMeters: [],
@@ -154,13 +151,10 @@
   function applyInputsFromState() {
     document.getElementById('chkReturnStart').checked = state.returnToStart;
     document.getElementById('inpCurrency').value = state.params.currency;
-    document.getElementById('inpPayPerOrder').value = state.params.payPerOrder;
     document.getElementById('inpFuelPrice').value = state.params.fuelPrice;
     document.getElementById('inpFuelRate').value = state.params.fuelRate;
     document.getElementById('inpSpeed').value = state.params.speedKmh;
     document.getElementById('inpServiceMin').value = state.params.serviceMin;
-    document.getElementById('inpMaxKg').value = state.params.maxKg;
-    document.getElementById('inpMaxFuel').value = state.params.maxFuelL;
     document.getElementById('inpMaxMin').value = state.params.maxShiftMin;
     document.querySelectorAll('.veh-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.vehicle === state.vehicle);
@@ -203,10 +197,7 @@
     const fuelCost = fuelL * state.params.fuelPrice;
     const driveMin = (km / state.params.speedKmh) * 60;
     const totalMin = driveMin + stops * state.params.serviceMin;
-    const grossPay = stops * state.params.payPerOrder;
-    const netProfit = grossPay - fuelCost;
-    const hourlyRate = totalMin > 0 ? netProfit / (totalMin / 60) : 0;
-    return { meters, km, blocks, fuelL, fuelCost, driveMin, totalMin, grossPay, netProfit, hourlyRate };
+    return { meters, km, blocks, fuelL, fuelCost, driveMin, totalMin };
   }
 
   function formatMoney(v) {
@@ -322,6 +313,26 @@
     }];
   }
 
+  function extractLegCoords(leg, fromPt, toPt) {
+    const coords = [];
+    if (leg && Array.isArray(leg.steps)) {
+      for (const st of leg.steps) {
+        const pts = st?.geometry?.coordinates;
+        if (!Array.isArray(pts)) continue;
+        for (const pair of pts) {
+          const lat = pair[1];
+          const lng = pair[0];
+          const prev = coords[coords.length - 1];
+          if (!prev || prev[0] !== lat || prev[1] !== lng) {
+            coords.push([lat, lng]);
+          }
+        }
+      }
+    }
+    if (coords.length >= 2) return coords;
+    return [[fromPt.lat, fromPt.lng], [toPt.lat, toPt.lng]];
+  }
+
   async function fetchFullRouteGeometry(orderIndices) {
     const allPts = [state.start, ...state.orders];
     const seq = state.returnToStart ? [0, ...orderIndices, 0] : [0, ...orderIndices];
@@ -341,6 +352,7 @@
             toIdx: seq[idx + 1],
             meters: Math.round(leg.distance),
             summary: extractStreetSummary(leg),
+            coords: extractLegCoords(leg, seqPts[idx], seqPts[idx + 1]),
           })),
         };
       }
@@ -355,6 +367,7 @@
         toIdx: seq[i + 1],
         meters: state.distMatrixMeters[seq[i]][seq[i + 1]],
         summary: `${seqPts[i].address} → ${seqPts[i + 1].address}`,
+        coords: [[seqPts[i].lat, seqPts[i].lng], [seqPts[i + 1].lat, seqPts[i + 1].lng]],
       });
     }
     return { coords: seqPts.map(p => [p.lat, p.lng]), legs };
@@ -419,7 +432,6 @@
   function routeObjectiveCost(orderIndices) {
     const m = metersToMetrics(routeTotalMeters(orderIndices), orderIndices.length);
     let cost = m.fuelCost + m.driveMin * 0.25;
-    if (m.fuelL > state.params.maxFuelL) cost += 10000 * (m.fuelL - state.params.maxFuelL);
     if (m.totalMin > state.params.maxShiftMin) cost += 10000 * (m.totalMin - state.params.maxShiftMin);
     return cost;
   }
@@ -542,7 +554,6 @@
       address: item.address,
       lat: item.lat,
       lng: item.lng,
-      pesoKg: item.pesoKg || 1.8,
       delivered: false,
     }));
     state.inspectingOrderIdx = -1;
@@ -564,6 +575,67 @@
 
   function getActiveOrder() {
     return state.computedOrders[state.selectedRoute] || state.computedOrders.best;
+  }
+
+  function isLegCompleted(leg) {
+    if (!leg) return false;
+    if (leg.toIdx === 0) return false;
+    const ord = state.orders[leg.toIdx - 1];
+    return Boolean(ord && ord.delivered);
+  }
+
+  function getRemainingRouteSummary() {
+    const doneCount = state.orders.filter(o => o.delivered).length;
+    const pendingOrders = state.orders.length - doneCount;
+    const geo = state.activeRouteGeo;
+
+    if (!geo || !Array.isArray(geo.legs) || !geo.legs.length) {
+      const m = evaluateSequence(getActiveOrder());
+      return {
+        doneCount,
+        pendingOrders,
+        remainingLegs: [],
+        remainingMeters: m.meters,
+        remainingKm: m.km,
+        remainingBlocks: m.blocks,
+        remainingFuelL: m.fuelL,
+        remainingFuelCost: m.fuelCost,
+        remainingDriveMin: m.driveMin,
+        remainingTotalMin: m.totalMin,
+      };
+    }
+
+    const remainingLegs = geo.legs.filter(leg => !isLegCompleted(leg));
+    const remainingMeters = remainingLegs.reduce((sum, leg) => sum + (leg.meters || 0), 0);
+    const remainingStops = remainingLegs.filter(leg => leg.toIdx > 0).length;
+    const m = metersToMetrics(remainingMeters, remainingStops);
+
+    return {
+      doneCount,
+      pendingOrders,
+      remainingLegs,
+      remainingMeters,
+      remainingKm: m.km,
+      remainingBlocks: remainingMeters > 0 ? m.blocks : 0,
+      remainingFuelL: m.fuelL,
+      remainingFuelCost: m.fuelCost,
+      remainingDriveMin: m.driveMin,
+      remainingTotalMin: m.totalMin,
+    };
+  }
+
+  function getRemainingPolylineCoords() {
+    const rem = getRemainingRouteSummary();
+    if (!rem.remainingLegs.length) return [];
+    const out = [];
+    for (const leg of rem.remainingLegs) {
+      const pts = leg.coords || [];
+      for (const p of pts) {
+        const prev = out[out.length - 1];
+        if (!prev || prev[0] !== p[0] || prev[1] !== p[1]) out.push(p);
+      }
+    }
+    return out;
   }
 
   async function recomputeAll(seed = 42, refreshMatrix = true) {
@@ -637,27 +709,18 @@
     document.getElementById('recSaveLiters').textContent = `${fuelSavedL.toFixed(2)} L menos`;
     document.getElementById('recSaveTime').textContent = `${Math.round(timeSavedMin)} min`;
     document.getElementById('recSaveKm').textContent = `${kmSaved.toFixed(2)} km menos`;
-    document.getElementById('recNetProfit').textContent = formatMoney(mBest.netProfit);
-    document.getElementById('recHourlyRate').textContent = `${formatMoney(mBest.hourlyRate)} / hora`;
+    document.getElementById('recTotalDist').textContent = `${mBest.km.toFixed(2)} km`;
+    document.getElementById('recTotalTime').textContent = `${Math.round(mBest.totalMin)} min · ${mBest.blocks} cd`;
 
-    // Estado del viaje (carga, tanque, tiempo y regreso)
-    const totalKg = state.orders.reduce((s, o) => s + (o.pesoKg || 1.5), 0);
-    const okCap = totalKg <= state.params.maxKg + 1e-6;
-    const okFuel = mAct.fuelL <= state.params.maxFuelL + 1e-6;
+    // Estado del viaje (tiempo de jornada y regreso)
     const okTime = mAct.totalMin <= state.params.maxShiftMin + 1e-6;
-    const allOk = okCap && okFuel && okTime;
+    const allOk = okTime;
 
     const statusEl = document.getElementById('tripChecksStatus');
-    statusEl.textContent = allOk ? '✓ Todo listo para salir' : '⚠ Revisa tus límites';
+    statusEl.textContent = allOk ? '✓ Todo listo para salir' : '⚠ Revisa tu jornada';
     statusEl.className = allOk ? 'status-ok' : 'status-warn';
 
     document.getElementById('tripChecksGrid').innerHTML = `
-      <div class="check-pill ${okCap ? 'ok' : 'fail'}">
-        <span>Carga</span><strong>${totalKg.toFixed(1)}/${state.params.maxKg} kg ${okCap ? '✓' : '✗'}</strong>
-      </div>
-      <div class="check-pill ${okFuel ? 'ok' : 'fail'}">
-        <span>Tanque</span><strong>${mAct.fuelL.toFixed(2)}/${state.params.maxFuelL.toFixed(1)} L ${okFuel ? '✓' : '✗'}</strong>
-      </div>
       <div class="check-pill ${okTime ? 'ok' : 'fail'}">
         <span>Tiempo</span><strong>${Math.round(mAct.totalMin)}/${state.params.maxShiftMin} min ${okTime ? '✓' : '✗'}</strong>
       </div>
@@ -733,15 +796,19 @@
       wrap.appendChild(btn);
     });
 
-    // Enlaces a Google Maps
+    // Enlaces a Google Maps (solo paradas pendientes si ya hay check-ins)
     const allPts = [state.start, ...state.orders];
-    const seqIdx = state.returnToStart ? [0, ...getActiveOrder(), 0] : [0, ...getActiveOrder()];
+    const activeOrder = getActiveOrder();
+    const pendingSeq = activeOrder.filter(idx => !state.orders[idx - 1]?.delivered);
+    const navOrder = pendingSeq.length ? pendingSeq : activeOrder;
+    const seqIdx = state.returnToStart ? [0, ...navOrder, 0] : [0, ...navOrder];
     const mapsUrl = buildGoogleMapsUrl(seqIdx.map(i => allPts[i]));
     document.getElementById('btnOpenGMaps').href = mapsUrl;
     document.getElementById('btnFooterGMaps').href = mapsUrl;
 
-    // HUD del mapa
+    // HUD del mapa (actualiza en vivo el tiempo y distancia restantes tras cada check-in)
     const hudDot = document.getElementById('hudDot');
+    const rem = getRemainingRouteSummary();
     if (state.inspectingOrderIdx >= 0) {
       const ord = state.orders[state.inspectingOrderIdx];
       const alts = state.startToOrderRoutes[state.inspectingOrderIdx] || [];
@@ -752,6 +819,18 @@
       document.getElementById('hudDist').textContent = `${mSel.km.toFixed(2)} km (${mSel.blocks} cdras)`;
       document.getElementById('hudFuel').textContent = `${mSel.fuelL.toFixed(3)} L (${formatMoney(mSel.fuelCost)})`;
       document.getElementById('hudTime').textContent = `${mSel.driveMin.toFixed(1)} min`;
+    } else if (rem.doneCount > 0) {
+      hudDot.className = `dot dot-${state.selectedRoute}`;
+      document.getElementById('hudRouteName').textContent = `${getRouteTitle()} · ${rem.doneCount}/${state.orders.length}`;
+      if (rem.remainingMeters <= 0) {
+        document.getElementById('hudDist').textContent = '0.00 km (completado)';
+        document.getElementById('hudFuel').textContent = '✓ Todo entregado';
+        document.getElementById('hudTime').textContent = '0 min restantes';
+      } else {
+        document.getElementById('hudDist').textContent = `Quedan ${rem.remainingKm.toFixed(2)} km (${rem.remainingBlocks} cdras)`;
+        document.getElementById('hudFuel').textContent = `${rem.remainingFuelL.toFixed(2)} L (${formatMoney(rem.remainingFuelCost)})`;
+        document.getElementById('hudTime').textContent = `Quedan ${Math.round(rem.remainingTotalMin)} min`;
+      }
     } else {
       hudDot.className = `dot dot-${state.selectedRoute}`;
       document.getElementById('hudRouteName').textContent = getRouteTitle();
@@ -852,10 +931,23 @@
   }
 
   function renderDispatchTab() {
-    const doneCount = state.orders.filter(o => o.delivered).length;
-    document.getElementById('dispatchProgressText').textContent = `${doneCount} de ${state.orders.length} entregados`;
-    document.getElementById('dispatchProgressFill').style.width = `${(doneCount / state.orders.length) * 100}%`;
+    const rem = getRemainingRouteSummary();
+    document.getElementById('dispatchProgressText').textContent = `${rem.doneCount} de ${state.orders.length} entregados`;
+    document.getElementById('dispatchProgressFill').style.width = `${(rem.doneCount / state.orders.length) * 100}%`;
     document.getElementById('dispatchRouteTitle').textContent = `Orden · ${getRouteTitle()}`;
+
+    const remTimeEl = document.getElementById('dispatchRemainingTime');
+    const remMetaEl = document.getElementById('dispatchRemainingMeta');
+    if (rem.pendingOrders === 0 && !state.returnToStart) {
+      remTimeEl.textContent = '0 min ✓';
+      remMetaEl.textContent = '¡Todas las entregas listas!';
+    } else if (rem.pendingOrders === 0 && state.returnToStart) {
+      remTimeEl.textContent = `${Math.round(rem.remainingTotalMin)} min`;
+      remMetaEl.textContent = `${rem.remainingKm.toFixed(2)} km · Solo regreso`;
+    } else {
+      remTimeEl.textContent = `${Math.round(rem.remainingTotalMin)} min`;
+      remMetaEl.textContent = `${rem.remainingKm.toFixed(2)} km · ${rem.pendingOrders} ${rem.pendingOrders === 1 ? 'pendiente' : 'pendientes'}`;
+    }
 
     const list = document.getElementById('itineraryList');
     list.innerHTML = '';
@@ -864,27 +956,38 @@
 
     const allPts = [state.start, ...state.orders];
     const now = new Date();
-    let accMin = 0;
+    let accRemMin = 0;
 
     geo.legs.forEach((leg, idx) => {
       const fromPt = allPts[leg.fromIdx];
       const toPt = allPts[leg.toIdx];
       const isReturn = leg.toIdx === 0;
-      const m = metersToMetrics(leg.meters, 0);
-      accMin += m.driveMin;
-      const etaDate = new Date(now.getTime() + accMin * 60000);
-      const etaStr = etaDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false });
-      if (!isReturn) accMin += state.params.serviceMin;
-
       const ord = isReturn ? null : state.orders[leg.toIdx - 1];
+      const done = Boolean(ord && ord.delivered);
+      const m = metersToMetrics(leg.meters, 0);
+
+      let etaStr = '--:--';
+      let remMinAtStop = 0;
+      if (!done) {
+        accRemMin += m.driveMin;
+        remMinAtStop = Math.max(1, Math.round(accRemMin));
+        const etaDate = new Date(now.getTime() + accRemMin * 60000);
+        etaStr = etaDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false });
+        if (!isReturn) accRemMin += state.params.serviceMin;
+      }
+
       const card = document.createElement('div');
       card.className = 'itin-card'
         + (isReturn ? ' is-return' : '')
-        + (ord && ord.delivered ? ' is-done' : '');
+        + (done ? ' is-done' : '');
 
       const legMapsUrl = buildGoogleMapsUrl([fromPt, toPt]);
+      const rightHtml = done
+        ? `<span class="itin-done-badge">✓ Entregado</span><br/><span>${m.km.toFixed(2)} km</span>`
+        : `<strong>En ~${remMinAtStop} min · ${etaStr}</strong><span>${m.km.toFixed(2)} km (${m.blocks} cd)</span><br/><a href="${legMapsUrl}" target="_blank" rel="noopener noreferrer">Maps ↗</a>`;
+
       card.innerHTML = `
-        ${isReturn ? '<span></span>' : `<input type="checkbox" class="itin-check" ${ord.delivered ? 'checked' : ''} aria-label="Marcar ${toPt.name} como entregado" />`}
+        ${isReturn ? '<span></span>' : `<input type="checkbox" class="itin-check" ${done ? 'checked' : ''} aria-label="Marcar ${toPt.name} como entregado" />`}
         <span class="itin-step-num">${isReturn ? '↩' : idx + 1}</span>
         <div class="itin-main">
           <div class="itin-title">${isReturn ? 'Regreso al punto de partida' : toPt.name}</div>
@@ -892,9 +995,7 @@
           <div class="itin-streets">↳ ${leg.summary}</div>
         </div>
         <div class="itin-right">
-          <strong>${m.blocks} cd · ${etaStr}</strong>
-          <span>${m.km.toFixed(2)} km</span><br/>
-          <a href="${legMapsUrl}" target="_blank" rel="noopener noreferrer">Maps ↗</a>
+          ${rightHtml}
         </div>
       `;
 
@@ -902,17 +1003,18 @@
         card.querySelector('.itin-check').addEventListener('change', (e) => {
           ord.delivered = e.target.checked;
           saveStateLocally();
-          renderDispatchTab();
-          renderMapLayers();
+          renderUI();
+          renderMapLayers(false);
         });
       }
 
       list.appendChild(card);
     });
 
-    const finishDate = new Date(now.getTime() + accMin * 60000);
-    document.getElementById('dispatchEtaFinish').textContent =
-      `Fin est. ${finishDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
+    const finishDate = new Date(now.getTime() + accRemMin * 60000);
+    document.getElementById('dispatchEtaFinish').textContent = accRemMin <= 0
+      ? '✓ Completado'
+      : `Fin est. ${finishDate.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
   }
 
   // ---------------------------------------------------------------------------
@@ -992,7 +1094,7 @@
     if (state.traversedLine) { state.map.removeLayer(state.traversedLine); state.traversedLine = null; }
   }
 
-  function renderMapLayers() {
+  function renderMapLayers(shouldFit = true) {
     if (!state.map) return;
     clearMapLayers();
 
@@ -1021,10 +1123,14 @@
         }).addTo(state.map);
         state.polylines.push(fastLine);
       }
-      if (state.activeRouteGeo?.coords?.length) {
-        const halo = L.polyline(state.activeRouteGeo.coords, { color: '#020617', weight: 9, opacity: 0.35 }).addTo(state.map);
-        const mainLine = L.polyline(state.activeRouteGeo.coords, { color: accent, weight: 5.2, opacity: 0.95 }).addTo(state.map);
-        state.polylines.push(halo, mainLine);
+      if (state.activeRouteGeo?.legs?.length) {
+        const remainingLegs = state.activeRouteGeo.legs.filter(leg => !isLegCompleted(leg));
+        remainingLegs.forEach(leg => {
+          if (!leg.coords || leg.coords.length < 2) return;
+          const halo = L.polyline(leg.coords, { color: '#020617', weight: 9, opacity: 0.35 }).addTo(state.map);
+          const mainLine = L.polyline(leg.coords, { color: accent, weight: 5.2, opacity: 0.95 }).addTo(state.map);
+          state.polylines.push(halo, mainLine);
+        });
       }
     }
 
@@ -1069,8 +1175,10 @@
       state.markers.push(m);
     });
 
-    const pts = [[state.start.lat, state.start.lng], ...state.orders.map(o => [o.lat, o.lng])];
-    state.map.fitBounds(L.latLngBounds(pts).pad(0.15), { animate: false });
+    if (shouldFit) {
+      const pts = [[state.start.lat, state.start.lng], ...state.orders.map(o => [o.lat, o.lng])];
+      state.map.fitBounds(L.latLngBounds(pts).pad(0.15), { animate: false });
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -1141,7 +1249,7 @@
 
     const coords = state.inspectingOrderIdx >= 0
       ? (state.startToOrderRoutes[state.inspectingOrderIdx]?.[state.selectedAltIdx]?.coords || [])
-      : (state.activeRouteGeo?.coords || []);
+      : (getRemainingPolylineCoords().length >= 2 ? getRemainingPolylineCoords() : (state.activeRouteGeo?.coords || []));
 
     if (coords.length < 2) return;
 
@@ -1212,7 +1320,10 @@
   document.querySelectorAll('.nav-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       state.activeTab = tab.dataset.tab;
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.nav-tab').forEach(t => {
+        t.classList.toggle('active', t === tab);
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
       ['best', 'orders', 'dispatch'].forEach(id => {
         document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== state.activeTab);
       });
@@ -1227,8 +1338,6 @@
       state.vehicle = key;
       state.params.fuelRate = preset.fuelRate;
       state.params.speedKmh = preset.speedKmh;
-      state.params.maxKg = preset.maxKg;
-      state.params.maxFuelL = preset.maxFuel;
       applyInputsFromState();
       saveStateLocally();
       renderUI();
@@ -1331,8 +1440,8 @@
   document.getElementById('btnResetChecks').addEventListener('click', () => {
     state.orders.forEach(o => { o.delivered = false; });
     saveStateLocally();
-    renderDispatchTab();
-    renderMapLayers();
+    renderUI();
+    renderMapLayers(false);
   });
 
   document.getElementById('btnCopySummary').addEventListener('click', async () => {
@@ -1342,7 +1451,6 @@
     const lines = [
       `RutaPro — ${getRouteTitle()}`,
       `Distancia: ${mAct.km.toFixed(2)} km (${mAct.blocks} cuadras) | Gasolina: ${formatMoney(mAct.fuelCost)} | Tiempo: ${Math.round(mAct.totalMin)} min`,
-      `Ganancia neta est.: ${formatMoney(mAct.netProfit)}`,
       '',
       ...seq.map((i, idx) => idx === 0 ? `Salida: ${allPts[0].address}` : `${idx}. ${allPts[i].name} (${allPts[i].address})`),
     ];
@@ -1363,24 +1471,47 @@
 
   function syncParams() {
     state.params.currency = (document.getElementById('inpCurrency').value || 'S/').trim();
-    state.params.payPerOrder = Math.max(0, parseFloat(document.getElementById('inpPayPerOrder').value) || 0);
     state.params.fuelPrice = Math.max(0.1, parseFloat(document.getElementById('inpFuelPrice').value) || 4.8);
     state.params.fuelRate = Math.max(0.01, parseFloat(document.getElementById('inpFuelRate').value) || 0.035);
     state.params.speedKmh = Math.max(10, parseFloat(document.getElementById('inpSpeed').value) || 30);
     state.params.serviceMin = Math.max(0, parseFloat(document.getElementById('inpServiceMin').value) || 3);
-    state.params.maxKg = Math.max(5, parseFloat(document.getElementById('inpMaxKg').value) || 25);
-    state.params.maxFuelL = Math.max(0.5, parseFloat(document.getElementById('inpMaxFuel').value) || 4.0);
     state.params.maxShiftMin = Math.max(20, parseFloat(document.getElementById('inpMaxMin').value) || 90);
     saveStateLocally();
     renderUI();
   }
 
-  ['inpCurrency', 'inpPayPerOrder', 'inpFuelPrice', 'inpFuelRate', 'inpSpeed', 'inpServiceMin', 'inpMaxKg', 'inpMaxFuel', 'inpMaxMin'].forEach(id => {
+  ['inpCurrency', 'inpFuelPrice', 'inpFuelRate', 'inpSpeed', 'inpServiceMin', 'inpMaxMin'].forEach(id => {
     document.getElementById(id).addEventListener('input', syncParams);
   });
 
   window.addEventListener('resize', () => {
     if (state.map) state.map.invalidateSize();
+  });
+
+  // Tema claro / oscuro (sincroniza también el estilo del mapa)
+  const THEME_KEY = 'rutapro_theme_v1';
+
+  function syncMapStyleButtons(styleKey) {
+    document.querySelectorAll('.style-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.style === styleKey);
+    });
+  }
+
+  function applyTheme(theme, syncMap = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e1424' : '#4f46e5');
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) { /* sin almacenamiento */ }
+    if (syncMap && state.map) {
+      const styleKey = theme === 'dark' ? 'dark' : 'liberty';
+      setMapStyle(styleKey);
+      syncMapStyleButtons(styleKey);
+    }
+  }
+
+  document.getElementById('btnTheme').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
   });
 
   // Inicialización
@@ -1389,5 +1520,11 @@
   }
   applyInputsFromState();
   initMap();
+  (function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (_) { /* sin almacenamiento */ }
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'), true);
+  })();
   recomputeAll(42, true);
 })();
